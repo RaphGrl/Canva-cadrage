@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche de cadrage de mission</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-mono@5/400.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-serif-display@5/400.min.css">
+<style>
+:root {
+  --accent: #1a4a35;
+  --accent-mid: #2d7a57;
+  --accent-light: #e6f0eb;
+  --accent-pale: #f3f8f5;
+  --text: #1c1c1a;
+  --muted: #6b6b65;
+  --border: #d8d8d2;
+  --bg: #faf9f7;
+  --white: #ffffff;
+  --warn: #7a3a1a;
+  --warn-light: #fdf2ec;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Mono', ui-monospace, 'Cascadia Code', monospace;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.page-wrap {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 3rem 2rem 5rem;
+}
+
+/* HEADER */
+.doc-header {
+  border-bottom: 2px solid var(--text);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.doc-title {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.doc-subtitle {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.header-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+}
+.meta-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.meta-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.meta-input {
+  font-family: inherit;
+  font-size: 12px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  padding: 2px 4px;
+  width: 180px;
+  outline: none;
+}
+.meta-input:focus { border-bottom-color: var(--accent); }
+
+/* SECTIONS */
+.section {
+  margin-bottom: 3rem;
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.section-num {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 2.5rem;
+  color: var(--border);
+  line-height: 1;
+  min-width: 2.5rem;
+  font-weight: 400;
+}
+.section-title {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--text);
+}
+.section-hint {
+  font-size: 11px;
+  color: var(--muted);
+  margin-left: auto;
+  font-style: italic;
+}
+
+/* FIELDS */
+.field-group {
+  margin-bottom: 1.25rem;
+}
+.field-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 6px;
+  display: block;
+}
+textarea, input[type="text"] {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 13px;
+  width: 100%;
+  border: none;
+  border-left: 2px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  padding: 8px 12px;
+  outline: none;
+  resize: vertical;
+  line-height: 1.7;
+  transition: border-color 0.15s;
+}
+textarea:focus, input[type="text"]:focus {
+  border-left-color: var(--accent);
+  background: var(--accent-pale);
+}
+textarea { min-height: 72px; }
+input[type="text"] { min-height: 36px; }
+
+/* QUESTION DIRECTRICE — highlight section */
+.qd-section {
+  background: var(--accent-light);
+  border-radius: 4px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.qd-section .section-head {
+  border-bottom-color: rgba(26,74,53,0.2);
+  margin-bottom: 1rem;
+}
+.qd-section .section-num { color: rgba(26,74,53,0.2); }
+.qd-section .section-title { color: var(--accent); }
+.qd-type-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 10px;
+  display: block;
+}
+.qd-types {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+.qd-type-btn {
+  font-family: inherit;
+  font-size: 11px;
+  padding: 6px 14px;
+  border: 1px solid var(--accent-mid);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.15s;
+  letter-spacing: 0.02em;
+}
+.qd-type-btn:hover { background: var(--accent-mid); color: white; }
+.qd-type-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+.qd-section textarea {
+  border-left-color: var(--accent-mid);
+  background: rgba(255,255,255,0.5);
+  min-height: 56px;
+}
+.qd-section textarea:focus {
+  border-left-color: var(--accent);
+  background: rgba(255,255,255,0.8);
+}
+.qd-hint {
+  font-size: 11px;
+  color: var(--accent);
+  opacity: 0.7;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* PERIMETRE — two columns */
+.perimetre-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+@media(max-width:580px) { .perimetre-grid { grid-template-columns: 1fr; } }
+.perimetre-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 1rem;
+}
+.perimetre-card-title {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  display: block;
+}
+.inside .perimetre-card-title { color: var(--accent); }
+.outside .perimetre-card-title { color: var(--warn); }
+.perimetre-card textarea {
+  border-left-color: var(--border);
+  font-size: 12px;
+  min-height: 80px;
+}
+.inside .perimetre-card textarea:focus { border-left-color: var(--accent); background: var(--accent-pale); }
+.outside .perimetre-card textarea:focus { border-left-color: var(--warn); background: var(--warn-light); }
+
+/* METHODOLOGIES */
+.methodo-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+@media(max-width:640px) { .methodo-layout { grid-template-columns: 1fr; } }
+
+.methodo-list { display: flex; flex-direction: column; gap: 10px; }
+.methodo-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 1rem;
+  position: relative;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+.methodo-card-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 8px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  font-family: inherit;
+  width: 100%;
+  padding: 2px 0 4px;
+  outline: none;
+}
+.methodo-card-name:focus { border-bottom-color: var(--accent); }
+.rating-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 8px;
+  align-items: center;
+}
+.rating-group { display: flex; align-items: center; gap: 6px; flex: 1; }
+.rating-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing:.06em; white-space:nowrap; }
+.stars { display: flex; gap: 3px; }
+.star {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  background: transparent;
+  transition: all 0.1s;
+  flex-shrink: 0;
+}
+.star.on { background: var(--accent); border-color: var(--accent); }
+.methodo-card textarea {
+  font-size: 11px;
+  min-height: 48px;
+  border-left-color: var(--border);
+}
+.remove-btn {
+  position: absolute;
+  top: 8px; right: 8px;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--border);
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: color 0.1s;
+}
+.remove-btn:hover { color: #c0392b; }
+.add-btn {
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px dashed var(--border);
+  background: transparent;
+  color: var(--muted);
+  padding: 10px;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all 0.15s;
+  margin-top: 4px;
+}
+.add-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-pale); }
+
+/* MATRIX */
+.matrix-wrap {
+  position: sticky;
+  top: 1rem;
+}
+.matrix-title {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 10px;
+  text-align: center;
+}
+.matrix {
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+.matrix-h-line {
+  position: absolute;
+  left: 0; right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--border);
+}
+.matrix-v-line {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--border);
+}
+.matrix-label {
+  position: absolute;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ml-top { top: 6px; left: 50%; transform: translateX(-50%); }
+.ml-bottom { bottom: 6px; left: 50%; transform: translateX(-50%); }
+.ml-left { left: 6px; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: center; }
+.ml-right { right: 6px; top: 50%; transform: translateY(-50%) rotate(90deg); transform-origin: center; }
+.matrix-quadrant {
+  position: absolute;
+  font-size: 8px;
+  color: var(--border);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.mq-tl { top: 28px; left: 10px; }
+.mq-tr { top: 28px; right: 10px; text-align: right; }
+.mq-bl { bottom: 24px; left: 10px; }
+.mq-br { bottom: 24px; right: 10px; text-align: right; }
+.matrix-dot {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  color: white;
+  font-weight: 500;
+  cursor: default;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(26,74,53,0.25);
+}
+.matrix-dot-label {
+  position: absolute;
+  font-size: 9px;
+  color: var(--text);
+  transform: translateX(-50%);
+  top: calc(100% + 4px);
+  left: 50%;
+  white-space: nowrap;
+  background: var(--bg);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+/* LIVRABLES */
+.livrables-table { width: 100%; border-collapse: collapse; }
+.livrables-table th {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 400;
+}
+.livrables-table td {
+  padding: 4px 4px;
+  border-bottom: 1px solid var(--bg);
+  vertical-align: top;
+}
+.livrables-table input {
+  font-family: inherit;
+  font-size: 12px;
+  border: none;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  padding: 4px 6px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.1s;
+}
+.livrables-table input:focus {
+  border-bottom-color: var(--accent);
+  background: var(--accent-pale);
+}
+.livrables-table .rm-cell {
+  width: 28px;
+  text-align: center;
+}
+.livrables-table .rm-cell button {
+  background: none;
+  border: none;
+  color: var(--border);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  padding: 4px;
+  transition: color 0.1s;
+}
+.livrables-table .rm-cell button:hover { color: #c0392b; }
+
+/* ANGLES MORTS */
+.angles-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 1rem;
+}
+@media(max-width:580px) { .angles-grid { grid-template-columns: 1fr; } }
+.angle-card {
+  background: var(--warn-light);
+  border: 1px solid rgba(122,58,26,0.15);
+  border-radius: 3px;
+  padding: 1rem;
+}
+.angle-card-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--warn);
+  margin-bottom: 8px;
+  display: block;
+}
+.angle-card textarea {
+  font-size: 12px;
+  min-height: 80px;
+  border-left-color: rgba(122,58,26,0.3);
+  background: rgba(255,255,255,0.5);
+}
+.angle-card textarea:focus {
+  border-left-color: var(--warn);
+  background: rgba(255,255,255,0.8);
+}
+
+/* PRINT BUTTON */
+.print-bar {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  gap: 8px;
+}
+.print-btn {
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.15s;
+  box-shadow: 0 4px 16px rgba(26,74,53,0.25);
+}
+.print-btn:hover { background: var(--accent-mid); }
+.reset-btn {
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--white);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 10px 18px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.reset-btn:hover { border-color: var(--muted); color: var(--text); }
+
+/* PRINT */
+@media print {
+  .print-bar { display: none; }
+  body { background: white; font-size: 11px; }
+  .page-wrap { padding: 1cm; }
+  .section { page-break-inside: avoid; }
+  .methodo-layout { grid-template-columns: 1fr 1fr; }
+  .matrix-wrap { position: static; }
+  textarea, input { border-left-color: #ccc !important; }
+  .qd-section { background: #f5faf7; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- HEADER -->
+  <div class="doc-header">
+    <div>
+      <div class="doc-title">Fiche de cadrage</div>
+      <div class="doc-subtitle">Outil de départ de mission</div>
+    </div>
+    <div class="header-meta">
+      <div class="meta-field">
+        <span class="meta-label">Mission</span>
+        <input class="meta-input" type="text" placeholder="Nom de la mission">
+      </div>
+      <div class="meta-field">
+        <span class="meta-label">Commanditaire</span>
+        <input class="meta-input" type="text" placeholder="Organisation / personne">
+      </div>
+      <div class="meta-field">
+        <span class="meta-label">Date</span>
+        <input class="meta-input" type="text" id="date-field" placeholder="jj/mm/aaaa">
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. LA COMMANDE -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">1</span>
+      <span class="section-title">La commande</span>
+      <span class="section-hint">reformuler dans ses propres mots</span>
+    </div>
+    <div class="field-group">
+      <label class="field-label">En une ou deux phrases : quel est le problème que ce travail doit résoudre ?</label>
+      <textarea placeholder="Ex : Identifier les pratiques d'économie circulaire à l'Université de Rennes pour poser les bases d'une feuille de route..."></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Pour qui travaille-t-on ? (commanditaire vs bénéficiaires finaux)</label>
+      <textarea placeholder="Ex : Commanditaire = Direction du patrimoine / Bénéficiaires = ensemble de la communauté universitaire..."></textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Quel est le contexte qui rend ce travail nécessaire maintenant ?</label>
+      <textarea placeholder="Ex : Engagement RSE de l'université, obligation réglementaire, volonté politique de la gouvernance..."></textarea>
+    </div>
+  </div>
+
+  <!-- 2. QUESTION DIRECTRICE -->
+  <div class="qd-section">
+    <div class="section-head">
+      <span class="section-num">2</span>
+      <span class="section-title">La question directrice</span>
+    </div>
+    <label class="qd-type-label">Quel type de réponse ce travail doit-il produire ?</label>
+    <div class="qd-types">
+      <button class="qd-type-btn" data-type="descriptive" onclick="selectType(this)">Descriptive — "qu'est-ce qui existe ?"</button>
+      <button class="qd-type-btn" data-type="analytique" onclick="selectType(this)">Analytique — "pourquoi / comment ?"</button>
+      <button class="qd-type-btn" data-type="prescriptive" onclick="selectType(this)">Prescriptive — "que faire ?"</button>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Formulez en une phrase la question centrale à laquelle ce travail doit répondre</label>
+      <textarea id="qd-field" placeholder="Ex : Quelles pratiques d'économie circulaire existent aujourd'hui à l'université, et quelles sont les conditions pour les consolider et les étendre ?"></textarea>
+    </div>
+    <p class="qd-hint">Cette question oriente tout ce qui suit : elle détermine votre méthodologie, vos sources, et la structure de vos livrables.</p>
+  </div>
+
+  <!-- 3. PÉRIMÈTRE -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">3</span>
+      <span class="section-title">Le périmètre</span>
+      <span class="section-hint">délimiter l'espace de travail</span>
+    </div>
+    <div class="perimetre-grid">
+      <div class="perimetre-card inside">
+        <span class="perimetre-card-title">✓ Ce qui est dedans</span>
+        <textarea placeholder="Sujets, acteurs, territoires, périodes explicitement inclus..."></textarea>
+      </div>
+      <div class="perimetre-card outside">
+        <span class="perimetre-card-title">✗ Ce qui est en dehors</span>
+        <textarea placeholder="Ce qu'on ne traitera pas, même si ça semble lié..."></textarea>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Contraintes non-négociables (temps, accès, ressources, format)</label>
+      <textarea placeholder="Ex : Rendu en 8 semaines, accès limité aux données RH, rapport en format PDF, budget zéro pour les entretiens externes..."></textarea>
+    </div>
+  </div>
+
+  <!-- 4. OPTIONS MÉTHODOLOGIQUES -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">4</span>
+      <span class="section-title">Options méthodologiques</span>
+      <span class="section-hint">explorer, comparer, choisir</span>
+    </div>
+    <div class="methodo-layout">
+      <div>
+        <div class="methodo-list" id="methodo-list"></div>
+        <button class="add-btn" onclick="addMethodo()">+ Ajouter une option</button>
+      </div>
+      <div class="matrix-wrap">
+        <div class="matrix-title">Pertinence × Faisabilité</div>
+        <div class="matrix" id="matrix">
+          <div class="matrix-h-line"></div>
+          <div class="matrix-v-line"></div>
+          <span class="matrix-label ml-top">Pertinence haute</span>
+          <span class="matrix-label ml-bottom">Pertinence faible</span>
+          <span class="matrix-label ml-left">Faisabilité</span>
+          <span class="matrix-label ml-right">Faisabilité</span>
+          <span class="matrix-quadrant mq-tl">à explorer</span>
+          <span class="matrix-quadrant mq-tr">à prioriser</span>
+          <span class="matrix-quadrant mq-bl">à écarter</span>
+          <span class="matrix-quadrant mq-br">possible</span>
+        </div>
+      </div>
+    </div>
+    <div class="field-group" style="margin-top:1.5rem">
+      <label class="field-label">Option retenue et justification</label>
+      <textarea placeholder="Quelle approche avez-vous choisie, et pourquoi ? Qu'est-ce qui a guidé le choix ?"></textarea>
+    </div>
+  </div>
+
+  <!-- 5. LIVRABLES -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">5</span>
+      <span class="section-title">Livrables</span>
+      <span class="section-hint">qui produit quoi pour qui</span>
+    </div>
+    <table class="livrables-table">
+      <thead>
+        <tr>
+          <th>Livrable</th>
+          <th>Public visé</th>
+          <th>Format</th>
+          <th>Volume estimé</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="livrables-body"></tbody>
+    </table>
+    <button class="add-btn" onclick="addLivrable()" style="margin-top:8px">+ Ajouter un livrable</button>
+  </div>
+
+  <!-- 6. ANGLES MORTS -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">6</span>
+      <span class="section-title">Angles morts</span>
+      <span class="section-hint">regard critique sur soi-même</span>
+    </div>
+    <div class="angles-grid">
+      <div class="angle-card">
+        <span class="angle-card-label">Ce que je ne sais pas encore</span>
+        <textarea placeholder="Quelles informations manquent encore pour être certain(e) de la direction choisie ?"></textarea>
+      </div>
+      <div class="angle-card">
+        <span class="angle-card-label">Hypothèses implicites</span>
+        <textarea placeholder="Qu'est-ce que je suppose sans l'avoir vérifié ? Sur le contexte, les acteurs, les données disponibles..."></textarea>
+      </div>
+      <div class="angle-card">
+        <span class="angle-card-label">Risques à anticiper</span>
+        <textarea placeholder="Qu'est-ce qui pourrait invalider ou freiner mon approche en cours de route ?"></textarea>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end page-wrap -->
+
+<!-- PRINT BAR -->
+<div class="print-bar">
+  <button class="reset-btn" onclick="if(confirm('Remettre à zéro toute la fiche ?')) resetAll()">Réinitialiser</button>
+  <button class="print-btn" onclick="window.print()">Imprimer / Exporter PDF</button>
+</div>
+
+<script>
+// Set today's date
+document.getElementById('date-field').value = new Date().toLocaleDateString('fr-FR');
+
+// --- TYPE DE QUESTION ---
+function selectType(btn) {
+  document.querySelectorAll('.qd-type-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// --- MÉTHODOLOGIES ---
+let methodoCount = 0;
+const methodos = [];
+
+function addMethodo(name='', pertinence=0, faisabilite=0, notes='') {
+  const id = ++methodoCount;
+  methodos.push({ id, name, pertinence, faisabilite, notes });
+  renderMethodos();
+}
+
+function removeMethodo(id) {
+  const idx = methodos.findIndex(m => m.id === id);
+  if (idx > -1) methodos.splice(idx, 1);
+  renderMethodos();
+}
+
+function updateMethodo(id, field, val) {
+  const m = methodos.find(m => m.id === id);
+  if (m) { m[field] = val; renderMatrix(); }
+}
+
+function renderMethodos() {
+  const list = document.getElementById('methodo-list');
+  list.innerHTML = '';
+  methodos.forEach((m, i) => {
+    const card = document.createElement('div');
+    card.className = 'methodo-card';
+    card.innerHTML = `
+      <button class="remove-btn" onclick="removeMethodo(${m.id})" title="Supprimer">×</button>
+      <input class="methodo-card-name" type="text" placeholder="Nom de l'option méthodologique" value="${m.name}"
+        oninput="updateMethodo(${m.id},'name',this.value)">
+      <div class="rating-row">
+        <div class="rating-group">
+          <span class="rating-label">Pertinence</span>
+          <div class="stars" id="pert-${m.id}">
+            ${[1,2,3].map(v => `<div class="star${m.pertinence>=v?' on':''}" onclick="setRating(${m.id},'pertinence',${v})"></div>`).join('')}
+          </div>
+        </div>
+        <div class="rating-group">
+          <span class="rating-label">Faisabilité</span>
+          <div class="stars" id="fais-${m.id}">
+            ${[1,2,3].map(v => `<div class="star${m.faisabilite>=v?' on':''}" onclick="setRating(${m.id},'faisabilite',${v})"></div>`).join('')}
+          </div>
+        </div>
+      </div>
+      <textarea placeholder="Ce que ça permet... ce que ça ne permet pas..." onchange="updateMethodo(${m.id},'notes',this.value)">${m.notes}</textarea>
+    `;
+    list.appendChild(card);
+  });
+  renderMatrix();
+}
+
+function setRating(id, field, val) {
+  const m = methodos.find(m => m.id === id);
+  if (!m) return;
+  m[field] = val;
+  const prefix = field === 'pertinence' ? 'pert' : 'fais';
+  document.querySelectorAll(`#${prefix}-${id} .star`).forEach((s,i) => {
+    s.classList.toggle('on', i < val);
+  });
+  renderMatrix();
+}
+
+function renderMatrix() {
+  const matrix = document.getElementById('matrix');
+  matrix.querySelectorAll('.matrix-dot').forEach(d => d.remove());
+  methodos.forEach((m, i) => {
+    if (!m.pertinence && !m.faisabilite) return;
+    const p = m.pertinence || 1;
+    const f = m.faisabilite || 1;
+    const xPct = ((f - 1) / 2) * 70 + 15;
+    const yPct = 100 - (((p - 1) / 2) * 70 + 15);
+    const dot = document.createElement('div');
+    dot.className = 'matrix-dot';
+    dot.style.left = xPct + '%';
+    dot.style.top = yPct + '%';
+    dot.title = m.name || `Option ${i+1}`;
+    const label = document.createElement('span');
+    label.className = 'matrix-dot-label';
+    label.textContent = m.name ? (m.name.length > 10 ? m.name.slice(0,10)+'…' : m.name) : `${i+1}`;
+    dot.textContent = i + 1;
+    dot.appendChild(label);
+    matrix.appendChild(dot);
+  });
+}
+
+// --- LIVRABLES ---
+const defaultLivrables = [
+  { livrable: 'Rapport complet', public: 'Équipe / commanditaire', format: 'PDF', volume: '20–40 pages' },
+  { livrable: 'Note de synthèse', public: 'Gouvernance', format: 'PDF', volume: '2–4 pages' },
+  { livrable: 'Visualisations graphiques', public: 'Tous publics', format: 'PNG / slides', volume: '3–6 visuels' },
+];
+let livrableRows = [];
+
+function initLivrables() {
+  defaultLivrables.forEach(l => livrableRows.push({ ...l, id: Date.now() + Math.random() }));
+  renderLivrables();
+}
+
+function addLivrable() {
+  livrableRows.push({ livrable: '', public: '', format: '', volume: '', id: Date.now() });
+  renderLivrables();
+}
+
+function removeLivrable(id) {
+  livrableRows = livrableRows.filter(r => r.id !== id);
+  renderLivrables();
+}
+
+function renderLivrables() {
+  const tbody = document.getElementById('livrables-body');
+  tbody.innerHTML = '';
+  livrableRows.forEach(row => {
+    const tr = document.createElement('tr');
+    ['livrable','public','format','volume'].forEach(field => {
+      const td = document.createElement('td');
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.value = row[field];
+      inp.placeholder = field === 'livrable' ? 'Rapport, note, présentation...' :
+                        field === 'public' ? 'Gouvernance, équipe...' :
+                        field === 'format' ? 'PDF, slides...' : 'Nb pages / visuels';
+      inp.oninput = e => { row[field] = e.target.value; };
+      td.appendChild(inp);
+      tr.appendChild(td);
+    });
+    const tdRm = document.createElement('td');
+    tdRm.className = 'rm-cell';
+    const btn = document.createElement('button');
+    btn.textContent = '×';
+    btn.onclick = () => removeLivrable(row.id);
+    tdRm.appendChild(btn);
+    tr.appendChild(tdRm);
+    tbody.appendChild(tr);
+  });
+}
+
+// --- RESET ---
+function resetAll() {
+  document.querySelectorAll('textarea, input[type="text"]').forEach(el => { el.value = ''; });
+  document.querySelectorAll('.qd-type-btn').forEach(b => b.classList.remove('active'));
+  methodos.length = 0;
+  methodoCount = 0;
+  renderMethodos();
+  livrableRows = [];
+  initLivrables();
+  document.getElementById('date-field').value = new Date().toLocaleDateString('fr-FR');
+}
+
+// INIT
+addMethodo();
+initLivrables();
+</script>
+</body>
+</html>
